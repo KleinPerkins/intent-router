@@ -44,17 +44,21 @@ after A0; C0 → C1 (promotion gate); R-resilience; R-surface-complete; M0 (migr
 <!-- doc-warden:begin -->
 ## Documentation governance
 
-This repo's documentation structure is governed by `doc-warden`.
+This repo's documentation structure is governed by `doc-warden` v2. `status.yml` is the
+machine-authoritative ledger (gated by `make status-verify`); `.planning/` records are
+navigation/evidence projections of it, never semantic authority.
 
 | Artifact type | Location |
 |---|---|
-| Plans | `docs/plans/` — index at `docs/plans/README.md` |
+| Project, roadmap, and state | `.planning/` |
+| Plan reference records | `.planning/artifacts/` |
+| Plans (legacy, frozen, byte-identical) | `docs/plans/` — index at `docs/plans/README.md` |
 | ADRs | `docs/adr/` — index at `docs/adr/README.md` |
 | Runbooks | `docs/runbooks/` |
 | Glossary | `docs/GLOSSARY.md` (created when genuine terminology ambiguity arises) |
 
 **Policy:** `~/dev/_ops/doc-warden/POLICY.md`
-**Engine:** `~/dev/_ops/bin/doc-warden.sh check intent-router` (read-only health check)
+**Engine:** `~/dev/_ops/bin/doc-warden.sh doctor repo --repo .`
 <!-- doc-warden:end -->
 
 ## Learned User Preferences
