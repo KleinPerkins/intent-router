@@ -35,6 +35,7 @@
       "tests/test_verdict.py"
     ],
     "surfaces": [
+      "tests/test_authority_honesty.py",
       "tests/test_catalog_egress.py",
       "tests/test_cli.py",
       "tests/test_cli_stub.py",
