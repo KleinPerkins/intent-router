@@ -879,7 +879,10 @@ class GitAncestryTests(unittest.TestCase):
 
 class WorkflowContractTests(unittest.TestCase):
     CHECKOUT='actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-    TOKEN='actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510'
+    # Signed v3.4.0. The Node 24 entrypoints and token action inputs are unchanged.
+    # Bundled runtime changes are the undici update from 8.11.2 to 8.12.4.
+    # https://github.com/actions/create-github-app-token/compare/v3.3.0...v3.4.0
+    TOKEN='actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
     RECEIPT="github.event_name != 'workflow_dispatch' || inputs.mode == 'receipt'"
     QUALIFY="github.event_name == 'workflow_dispatch' && (inputs.mode == 'app' || inputs.mode == 'app-current')"
     WRITE="github.event_name != 'workflow_dispatch' && vars.REVIEWER_APP_ENABLED == 'true'"
